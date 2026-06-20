@@ -1,0 +1,835 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>马斯克传人物速查手册</title>
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f7f6f3; color: #1a1a18; padding: 24px 16px; }
+h1 { font-size: 22px; font-weight: 600; color: #1a1a18; margin-bottom: 4px; }
+.subtitle { font-size: 13px; color: #888780; margin-bottom: 18px; }
+.search-row { display: flex; gap: 10px; margin-bottom: 12px; }
+.search-row input { flex: 1; padding: 9px 14px; border: 0.5px solid #D3D1C7; border-radius: 8px; font-size: 14px; background: #fff; color: #1a1a18; outline: none; }
+.search-row input:focus { border-color: #888780; }
+.filters { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
+.filter-btn { padding: 5px 12px; border-radius: 20px; border: 0.5px solid #D3D1C7; background: #fff; font-size: 12px; cursor: pointer; color: #5F5E5A; }
+.filter-btn.active { color: #fff; border-color: transparent; }
+.filter-btn[data-cat="全部"].active { background: #1a1a18; }
+.filter-btn[data-cat="家庭"].active { background: #993C1D; }
+.filter-btn[data-cat="感情"].active { background: #993556; }
+.filter-btn[data-cat="SpaceX"].active { background: #185FA5; }
+.filter-btn[data-cat="Tesla"].active { background: #0F6E56; }
+.filter-btn[data-cat="PayPal"].active { background: #534AB7; }
+.filter-btn[data-cat="投资导师"].active { background: #854F0B; }
+.filter-btn[data-cat="Twitter"].active { background: #444441; }
+.stats { font-size: 12px; color: #888780; margin-bottom: 12px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.card { background: #fff; border: 0.5px solid #D3D1C7; border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; }
+.card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 8px; }
+.cn-name { font-size: 17px; font-weight: 600; color: #1a1a18; line-height: 1.3; }
+.en-name { font-size: 12px; color: #888780; margin-top: 2px; }
+.era-badge { font-size: 11px; font-weight: 500; padding: 3px 8px; border-radius: 20px; white-space: nowrap; flex-shrink: 0; }
+.cat-家庭 { background: #FAECE7; color: #993C1D; }
+.cat-感情 { background: #FBEAF0; color: #993556; }
+.cat-SpaceX { background: #E6F1FB; color: #185FA5; }
+.cat-Tesla { background: #E1F5EE; color: #0F6E56; }
+.cat-PayPal { background: #EEEDFE; color: #534AB7; }
+.cat-投资导师 { background: #FAEEDA; color: #854F0B; }
+.cat-Twitter { background: #F1EFE8; color: #444441; }
+.relation { font-size: 12px; font-weight: 500; color: #5F5E5A; }
+.era-line { color: #B4B2A9; }
+.desc { font-size: 13px; color: #444441; line-height: 1.6; border-top: 0.5px solid #F1EFE8; padding-top: 8px; }
+.keyword { display: inline-block; background: #F1EFE8; color: #5F5E5A; font-size: 11px; padding: 2px 7px; border-radius: 10px; margin-top: 4px; margin-right: 4px; }
+</style>
+</head>
+<body>
+
+<h1>《埃隆·马斯克传》人物速查手册</h1>
+<p class="subtitle">按马斯克生命中首次出现时间排序 · 沃尔特·艾萨克森著</p>
+
+<div class="search-row">
+  <input type="text" id="search" placeholder="搜索人名、关键词……">
+</div>
+
+<div class="filters">
+  <button class="filter-btn active" data-cat="全部" onclick="setFilter('全部',this)">全部</button>
+  <button class="filter-btn" data-cat="家庭" onclick="setFilter('家庭',this)">家庭</button>
+  <button class="filter-btn" data-cat="感情" onclick="setFilter('感情',this)">感情</button>
+  <button class="filter-btn" data-cat="PayPal" onclick="setFilter('PayPal',this)">PayPal</button>
+  <button class="filter-btn" data-cat="SpaceX" onclick="setFilter('SpaceX',this)">SpaceX</button>
+  <button class="filter-btn" data-cat="Tesla" onclick="setFilter('Tesla',this)">Tesla</button>
+  <button class="filter-btn" data-cat="投资导师" onclick="setFilter('投资导师',this)">投资·导师</button>
+  <button class="filter-btn" data-cat="Twitter" onclick="setFilter('Twitter',this)">Twitter</button>
+</div>
+
+<div class="stats">共 <span id="count">0</span> 位人物</div>
+<div class="grid" id="grid"></div>
+
+<script type="application/json" id="people-data">
+[
+  {
+    "cn": "乔舒亚·霍尔德曼",
+    "en": "Joshua Haldeman",
+    "cat": "家庭",
+    "rel": "外祖父",
+    "era": "1900s–1974",
+    "desc": "加拿大冒险家、脊椎按摩师。自学飞行，带全家从加拿大移居南非，花一生寻找卡拉哈里沙漠的失落之城。死于飞行事故时埃隆只有3岁。",
+    "kw": [
+      "会飞的霍尔德曼",
+      "卡拉哈里沙漠",
+      "冒险基因"
+    ]
+  },
+  {
+    "cn": "温妮弗雷德·霍尔德曼",
+    "en": "Winnifred Haldeman",
+    "cat": "家庭",
+    "rel": "外祖母",
+    "era": "1900s–",
+    "desc": "舞蹈家，原姓弗莱彻。外祖父来上舞蹈课追她，她拒绝后他退课再约——她说明天就成了。梅耶称她为不可战胜的温妮弗雷德。",
+    "kw": [
+      "舞蹈学校",
+      "不可战胜的温妮弗雷德"
+    ]
+  },
+  {
+    "cn": "沃尔特·马斯克",
+    "en": "Walter Musk",
+    "cat": "家庭",
+    "rel": "祖父",
+    "era": "二战时期",
+    "desc": "密码学家、军事情报官员，二战期间在埃及用假武器欺骗德军。战后整日喝酒填字游戏，妻子科拉最终带着孩子离开。",
+    "kw": [
+      "密码学",
+      "军事情报",
+      "填字游戏"
+    ]
+  },
+  {
+    "cn": "科拉·马斯克",
+    "en": "Cora Musk",
+    "cat": "家庭",
+    "rel": "祖母（娜娜）",
+    "era": "1940s–",
+    "desc": "埃隆祖母，英国出生，14岁进工厂，后乘难民船到南非。人称娜娜。曾说贾丝廷文身像圣经里的耶洗别，对埃隆影响颇深。",
+    "kw": [
+      "娜娜",
+      "英国出生",
+      "坚强独立"
+    ]
+  },
+  {
+    "cn": "埃罗尔·马斯克",
+    "en": "Errol Musk",
+    "cat": "家庭",
+    "rel": "父亲",
+    "era": "1971–至今",
+    "desc": "工程师兼商人，性格双面——时而和蔼时而无情谩骂。对埃隆造成深重心理创伤，书中被称为埃隆恶魔模式的根源。曾拥有金色劳斯莱斯和祖母绿生意。",
+    "kw": [
+      "双重人格",
+      "情感虐待",
+      "比勒陀利亚市议员"
+    ]
+  },
+  {
+    "cn": "梅耶·马斯克",
+    "en": "Maye Musk",
+    "cat": "家庭",
+    "rel": "母亲",
+    "era": "1971–至今",
+    "desc": "模特兼营养师，原姓霍尔德曼。独自带三孩、频繁出差，育儿信条是你自己能搞定。书中反复出场，是埃隆一生的情感锚点。",
+    "kw": [
+      "模特",
+      "营养师",
+      "南非小姐决赛入围"
+    ]
+  },
+  {
+    "cn": "金博尔·马斯克",
+    "en": "Kimbal Musk",
+    "cat": "家庭",
+    "rel": "弟弟",
+    "era": "1972–至今",
+    "desc": "Zip2创业伙伴，后成厨师和餐馆老板。一生和埃隆又打架又抱团。书中最重要的开环警告发出者——当哥哥要失控，金博尔会正面叫停。",
+    "kw": [
+      "Zip2联合创始人",
+      "厨师",
+      "开环警告"
+    ]
+  },
+  {
+    "cn": "托斯卡·马斯克",
+    "en": "Tosca Musk",
+    "cat": "家庭",
+    "rel": "妹妹",
+    "era": "1974–至今",
+    "desc": "电影导演，马斯克家最小的孩子。曾被埃隆催眠当作狗、吃了生培根。年幼时抱着母亲熬过父母无休止的诉讼纠纷。",
+    "kw": [
+      "妹妹",
+      "导演",
+      "催眠实验受害者"
+    ]
+  },
+  {
+    "cn": "凯·赖夫",
+    "en": "Kay Rive",
+    "cat": "家庭",
+    "rel": "舅妈（梅耶双胞胎姐姐）",
+    "era": "1948–",
+    "desc": "梅耶的双胞胎姐姐，与外祖母比邻而居。埃隆和金博尔周末常在她家过夜，与她三个儿子组成童年探险小队。",
+    "kw": [
+      "梅耶双胞胎",
+      "赖夫家",
+      "童年探险"
+    ]
+  },
+  {
+    "cn": "彼得·赖夫",
+    "en": "Peter Rive",
+    "cat": "家庭",
+    "rel": "表弟",
+    "era": "1970s–至今",
+    "desc": "凯的儿子，童年探险小队核心成员。亲眼看到埃隆从不被恐惧左右的胆量——他记得埃隆在电影院会走过去叫吵闹者安静，哪怕对方块头大得多。后与林登共创SolarCity。",
+    "kw": [
+      "表弟",
+      "SolarCity",
+      "探险小队"
+    ]
+  },
+  {
+    "cn": "拉斯·赖夫",
+    "en": "Russ Rive",
+    "cat": "家庭",
+    "rel": "表弟",
+    "era": "1970s–至今",
+    "desc": "赖夫三兄弟之一，后娶巴西女人定居里约热内卢。2001年马斯克从疟疾中康复后，曾去里约探望他，在路上与阿德奥·雷西谈出了火星计划的雏形。",
+    "kw": [
+      "表弟",
+      "里约热内卢",
+      "火星计划见证者"
+    ]
+  },
+  {
+    "cn": "林登·赖夫",
+    "en": "Lyndon Rive",
+    "cat": "家庭",
+    "rel": "表弟",
+    "era": "1970s–至今",
+    "desc": "赖夫三兄弟之一，与彼得共同创办太阳能公司SolarCity。",
+    "kw": [
+      "表弟",
+      "SolarCity"
+    ]
+  },
+  {
+    "cn": "纳瓦德·法鲁克",
+    "en": "Navaid Farooq",
+    "cat": "投资导师",
+    "rel": "大学好友",
+    "era": "1990年代初–",
+    "desc": "女王大学好友，也是Zip2早期加入后很快离职的员工——妻子劝他：要友谊就别合伙。贾丝廷婚礼前夕曾参与劝埃隆逃跑，反而被他一句我就要和她结婚怼回去。",
+    "kw": [
+      "女王大学",
+      "Zip2短暂员工",
+      "婚礼逃跑失败"
+    ]
+  },
+  {
+    "cn": "詹妮弗·格温妮",
+    "en": "Jennifer Gwynne",
+    "cat": "感情",
+    "rel": "大学女友",
+    "era": "1993–1995",
+    "desc": "埃隆在宾夕法尼亚大学时期的女友，一起开车横穿美国。收到过他从南非祖母绿矿带来的项链——25年后她在网上拍卖了这条项链。",
+    "kw": [
+      "大学恋情",
+      "祖母绿项链",
+      "网上拍卖"
+    ]
+  },
+  {
+    "cn": "贾丝廷·马斯克",
+    "en": "Justine Musk",
+    "cat": "感情",
+    "rel": "第一任妻子（2000–2008）",
+    "era": "1994–2008",
+    "desc": "原名詹妮弗·威尔逊，女王大学相识。黑暗奇幻小说作家。婚礼第一晚埃隆低语这个家里我说了算。8年婚姻生了6个孩子（一个夭折）。离婚后对埃隆心理分析极其深刻。",
+    "kw": [
+      "女王大学初识",
+      "作家",
+      "5孩母亲",
+      "我说了算"
+    ]
+  },
+  {
+    "cn": "哈里斯·弗里克",
+    "en": "Harris Fricker",
+    "cat": "PayPal",
+    "rel": "X.com联合创始人",
+    "era": "1999",
+    "desc": "X.com联合创始人，因与马斯克管理风格持续冲突，和大部分员工一起集体辞职。是马斯克凭控股权赢下的第一场公司内斗。",
+    "kw": [
+      "X.com",
+      "集体辞职",
+      "第一次内斗"
+    ]
+  },
+  {
+    "cn": "比尔·哈里斯",
+    "en": "Bill Harris",
+    "cat": "PayPal",
+    "rel": "X.com/PayPal前CEO",
+    "era": "2000",
+    "desc": "由红杉资本引荐担任CEO，与马斯克路线分歧。在与PayPal谈判合并的意大利餐厅里，他冲进厨房催菜——那一刻蒂尔、列夫琴和马斯克相视而笑，三个书呆子找到了共鸣。",
+    "kw": [
+      "职业经理人",
+      "意大利餐厅催菜",
+      "被逼退"
+    ]
+  },
+  {
+    "cn": "彼得·蒂尔",
+    "en": "Peter Thiel",
+    "cat": "PayPal",
+    "rel": "Confinity/PayPal联合创始人",
+    "era": "1999–至今",
+    "desc": "Confinity创始人，冷静风控型。坐马斯克迈凯伦后轴断裂差点丧命，事后说我意识到这家伙有点不要命。领导政变赶走马斯克，后和解。后参与Twitter接管。",
+    "kw": [
+      "迈凯伦车祸",
+      "政变领袖",
+      "风险控制",
+      "创始人基金"
+    ]
+  },
+  {
+    "cn": "马克斯·列夫琴",
+    "en": "Max Levchin",
+    "cat": "PayPal",
+    "rel": "Confinity/PayPal联合创始人",
+    "era": "2000–",
+    "desc": "乌克兰裔软件奇才，PayPal CTO。与马斯克掰手腕定技术路线（他输了但理是对的）。他说马斯克讽刺值永远不低于4级。政变领导人之一，后与马斯克和解。",
+    "kw": [
+      "乌克兰裔",
+      "掰手腕",
+      "unix之争",
+      "讽刺4级"
+    ]
+  },
+  {
+    "cn": "迈克尔·莫里茨",
+    "en": "Michael Moritz",
+    "cat": "投资导师",
+    "rel": "红杉资本负责人",
+    "era": "1999–",
+    "desc": "威尔士裔前记者，红杉资本合伙人。主导X.com重大投资，后帮马斯克解决PayPal政变。驾驶特斯拉原型车后说我没欣赏到埃隆雄心的力量——多年后承认这是判断失误。",
+    "kw": [
+      "红杉资本",
+      "沙山路",
+      "政变裁判",
+      "错过特斯拉"
+    ]
+  },
+  {
+    "cn": "鲁洛夫·博塔",
+    "en": "Roelof Botha",
+    "cat": "PayPal",
+    "rel": "PayPal首席财务官",
+    "era": "2000–",
+    "desc": "南非裔，PayPal CFO。和马斯克打街头霸王时目睹他浑身迸发热情。他说真正的企业家是风险化解者，而马斯克偏偏反其道而行、喜欢扩大风险。",
+    "kw": [
+      "南非裔",
+      "街头霸王",
+      "风险扩大者"
+    ]
+  },
+  {
+    "cn": "里德·霍夫曼",
+    "en": "Reid Hoffman",
+    "cat": "PayPal",
+    "rel": "PayPal早期员工，领英联合创始人",
+    "era": "1999–",
+    "desc": "PayPal首席运营官，虎背熊腰性格活泼。政变时欠马斯克一个解释，与他共进3小时午餐。后创办领英。他说马斯克以使命为先导，先行好事，后问前程。",
+    "kw": [
+      "领英创始人",
+      "3小时午餐",
+      "使命驱动"
+    ]
+  },
+  {
+    "cn": "戴维·萨克斯",
+    "en": "David Sacks",
+    "cat": "PayPal",
+    "rel": "PayPal联合创始人",
+    "era": "2000–",
+    "desc": "法学院时帮格拉西亚斯做笔记。PayPal政变领导者之一，后制作电影感谢你抽烟。书中特别提示记住这个名字——他将再次出现在Twitter接管中，成为三火枪手之一。",
+    "kw": [
+      "法学院笔记",
+      "PayPal政变",
+      "Twitter接管",
+      "三火枪手"
+    ]
+  },
+  {
+    "cn": "卢克·诺塞克",
+    "en": "Luke Nosek",
+    "cat": "PayPal",
+    "rel": "PayPal联合创始人",
+    "era": "2000–",
+    "desc": "PayPal政变骨干，与蒂尔秘密委托研究证明PayPal品牌价值。后与蒂尔、豪厄里共同创立创始人基金，专投互联网初创公司。",
+    "kw": [
+      "政变骨干",
+      "创始人基金"
+    ]
+  },
+  {
+    "cn": "肯·豪厄里",
+    "en": "Ken Howery",
+    "cat": "PayPal",
+    "rel": "PayPal联合创始人",
+    "era": "2000–",
+    "desc": "PayPal黑帮成员，后与蒂尔、诺塞克共同创立创始人基金。曾任美国驻瑞典大使。",
+    "kw": [
+      "PayPal黑帮",
+      "创始人基金",
+      "驻瑞典大使"
+    ]
+  },
+  {
+    "cn": "阿德奥·雷西",
+    "en": "Adeo Ressi",
+    "cat": "投资导师",
+    "rel": "宾大派对伙伴兼挚友",
+    "era": "1994–至今",
+    "desc": "马斯克宾夕法尼亚大学的派对伙伴。在长岛高速公路上一起讨论出了火星计划雏形。后制作数十枚火箭爆炸视频劝阻马斯克——反而坚定了他创立SpaceX的决心。",
+    "kw": [
+      "宾大派对",
+      "长岛高速",
+      "劝阻SpaceX反成功"
+    ]
+  },
+  {
+    "cn": "吉姆·坎特雷尔",
+    "en": "Jim Cantrell",
+    "cat": "SpaceX",
+    "rel": "火箭工程师（早期顾问）",
+    "era": "2001–2002",
+    "desc": "参与美俄导弹退役计划的工程师。随马斯克赴莫斯科购买二手火箭（被俄方吐口水）。在返程飞机上看到马斯克用电子表格计算自制火箭成本，自言自语：该死，我终于知道他为什么一直借我书看了。",
+    "kw": [
+      "莫斯科之旅",
+      "俄罗斯被吐口水",
+      "电子表格造火箭"
+    ]
+  },
+  {
+    "cn": "迈克尔·格里芬",
+    "en": "Michael Griffin",
+    "cat": "SpaceX",
+    "rel": "航天工程师（早期顾问）",
+    "era": "2002",
+    "desc": "陪马斯克第二次赴俄，在返程飞机上看到马斯克用电子表格规划火箭，问坎特雷尔：你觉得咱们这位白痴学者在忙什么？后被小布什总统任命为NASA局长（2005年）。",
+    "kw": [
+      "NASA局长",
+      "白痴学者之问"
+    ]
+  },
+  {
+    "cn": "汤姆·穆勒",
+    "en": "Tom Mueller",
+    "cat": "SpaceX",
+    "rel": "SpaceX推进负责人（第一号重要员工）",
+    "era": "2002–",
+    "desc": "爱达荷州伐木工之子，TRW火箭工程师。马斯克在仓库里看到他扛80磅发动机时当场开始提问——两周后超级碗日全在讨论造火箭。设计了猎鹰系列的默林发动机。",
+    "kw": [
+      "默林发动机",
+      "超级碗日谈火箭",
+      "第一号雇员"
+    ]
+  },
+  {
+    "cn": "格温·肖特韦尔",
+    "en": "Gwynne Shotwell",
+    "cat": "SpaceX",
+    "rel": "SpaceX总裁",
+    "era": "2002–至今",
+    "desc": "SpaceX第七名员工，后升任总裁。高中曾是篮球员和啦啦队长。少数能对马斯克直言的人，也是安抚被他灼伤的人的那个，书中最稳定的核心配角之一。",
+    "kw": [
+      "第七号员工",
+      "SpaceX总裁",
+      "敢于直谏"
+    ]
+  },
+  {
+    "cn": "汉斯·科尼格斯曼",
+    "en": "Hans Koenigsmann",
+    "cat": "SpaceX",
+    "rel": "SpaceX首席发射工程师",
+    "era": "2003–",
+    "desc": "带领团队在夸贾林岛（太平洋偏远小岛）完成前三次发射。他说和空军打交道，有些规定让他和马斯克差点笑岔气。夸贾林岛四年让他们成了真正的团队。",
+    "kw": [
+      "夸贾林岛",
+      "猎鹰1号",
+      "发射工程师"
+    ]
+  },
+  {
+    "cn": "比伦特·阿尔坦",
+    "en": "Bulent Altan",
+    "cat": "SpaceX",
+    "rel": "SpaceX工程师",
+    "era": "2004–",
+    "desc": "土耳其裔，留山羊胡的SpaceX工程师。在欧姆雷克小岛上烹饪碎牛肉混合酸奶炖菜。因电容器问题飞奔世界一圈修好电源箱，全程40小时未眠，马斯克在飞机上还在追问他电路细节。",
+    "kw": [
+      "夸贾林岛厨师",
+      "电容器危机",
+      "40小时未眠"
+    ]
+  },
+  {
+    "cn": "蒂姆·曼戈",
+    "en": "Tim Mango",
+    "cat": "SpaceX",
+    "rel": "美国陆军上校（夸贾林岛基地负责人）",
+    "era": "2005–",
+    "desc": "管理夸贾林岛的陆军上校。马斯克冷不丁打来电话，他听了几分钟就挂掉——觉得是疯子。搜索一番后主动回拨：嘿，你刚才挂了我电话吗？此后为SpaceX铺设红毯。",
+    "kw": [
+      "夸贾林岛",
+      "挂断电话又回拨",
+      "红毯迎接"
+    ]
+  },
+  {
+    "cn": "克里斯·汤普森",
+    "en": "Chris Thompson",
+    "cat": "SpaceX",
+    "rel": "SpaceX早期工程师、发射指挥员",
+    "era": "2002–",
+    "desc": "SpaceX首批工程师之一，猎鹰1号的发射指挥员。在最后倒计时阶段，马斯克却在追问他猎鹰5号的铝合金备料——汤普森整个人都蒙了。",
+    "kw": [
+      "猎鹰1号指挥员",
+      "倒计时被追问材料"
+    ]
+  },
+  {
+    "cn": "JB·施特劳贝尔",
+    "en": "JB Straubel",
+    "cat": "Tesla",
+    "rel": "特斯拉联合创始人、CTO",
+    "era": "2003–2019",
+    "desc": "威斯康星大男孩，满脸苹果肌。13岁迷上电动车，高中炸掉地下室脸上留了永久疤痕。发现锂离子电池大量串联的潜力，2003年与马斯克在麦当劳谈拢了特斯拉方向。在公司工作16年后于2019年离职。",
+    "kw": [
+      "苹果肌大男孩",
+      "锂离子电池先驱",
+      "16年联合创始人"
+    ]
+  },
+  {
+    "cn": "马丁·艾伯哈德",
+    "en": "Martin Eberhard",
+    "cat": "Tesla",
+    "rel": "特斯拉联合创始人、原CEO",
+    "era": "2003–2007",
+    "desc": "火箭电子书发明者，2001年离婚后想买电动跑车，因此创立特斯拉。与马斯克太相像而最终决裂——2007年在电话里被突然宣布免职。书中最复杂、最有争议的关系之一。",
+    "kw": [
+      "火箭电子书",
+      "中年危机造车",
+      "创始人之争",
+      "被突然解雇"
+    ]
+  },
+  {
+    "cn": "马克·塔彭宁",
+    "en": "Marc Tarpenning",
+    "cat": "Tesla",
+    "rel": "特斯拉联合创始人",
+    "era": "2003–2008",
+    "desc": "软件工程师，艾伯哈德的老搭档。在迪士尼乐园晚餐时，是他查资料注册了特斯拉这个公司名。曾当众替艾伯哈德澄清超支是马斯克自己催人招的，后离职。",
+    "kw": [
+      "特斯拉命名者",
+      "注册公司",
+      "财务总监"
+    ]
+  },
+  {
+    "cn": "伊恩·赖特",
+    "en": "Ian Wright",
+    "cat": "Tesla",
+    "rel": "特斯拉联合创始人",
+    "era": "2003–",
+    "desc": "原特斯拉首席运营官。陪艾伯哈德去SpaceX见马斯克，会后两人击掌相庆。后因与艾伯哈德矛盾激化，被马斯克解雇——成为特斯拉早期内斗的第一个牺牲品。",
+    "kw": [
+      "原COO",
+      "击掌庆祝",
+      "第一个离职的联创"
+    ]
+  },
+  {
+    "cn": "哈罗德·罗森",
+    "en": "Harold Rosen",
+    "cat": "Tesla",
+    "rel": "卫星设计先驱、JB施特劳贝尔的导师",
+    "era": "2003",
+    "desc": "休斯飞机公司工程师，发明了地球同步卫星Syncom。JB实习时的老板。在SpaceX参观时，77岁高龄还指出马斯克设计的缺陷，被马斯克当面斥为愚蠢。",
+    "kw": [
+      "卫星先驱",
+      "JB导师",
+      "被当面怼"
+    ]
+  },
+  {
+    "cn": "安东尼奥·格拉西亚斯",
+    "en": "Antonio Gracias",
+    "cat": "投资导师",
+    "rel": "马斯克密友、特斯拉董事",
+    "era": "2002–至今",
+    "desc": "12岁圣诞礼物想要苹果股票，后从高盛辞职读法学院、再辞职做风险投资，悟出让公司成功的不是产品，而是制造产品的能力。马斯克多次危机的核心稳定器，多次提醒他你快失控了。",
+    "kw": [
+      "童年买苹果股票",
+      "制造机器的机器",
+      "马斯克稳定器",
+      "Twitter接管"
+    ]
+  },
+  {
+    "cn": "蒂姆·沃特金斯",
+    "en": "Tim Watkins",
+    "cat": "Tesla",
+    "rel": "工业奇兵（格拉西亚斯搭档）",
+    "era": "2007–",
+    "desc": "梳马尾辫的英国机器人工程师。每接新任务就买10套同款T恤换着穿。曾在暗夜开灯展示无人运转的瑞士工厂吓到格拉西亚斯。帮马斯克诊断出Tesla供应链是场噩梦。",
+    "kw": [
+      "马尾辫",
+      "10套同款T恤",
+      "供应链诊断"
+    ]
+  },
+  {
+    "cn": "妲露拉·莱莉",
+    "en": "Talulah Riley",
+    "cat": "感情",
+    "rel": "第二任妻子（两度）",
+    "era": "2008–2016",
+    "desc": "英国女演员，22岁初遇马斯克时主演过傲慢与偏见。相识不到两周就订婚，二人两婚两离。她是书中记录马斯克睡惊症的目击者：他会在梦中大喊、呕吐，她站在马桶边扶着他。",
+    "kw": [
+      "傲慢与偏见玛丽",
+      "两婚两离",
+      "睡惊症目击者",
+      "苏格兰大教堂婚礼"
+    ]
+  },
+  {
+    "cn": "萨姆·特勒",
+    "en": "Sam Teller",
+    "cat": "投资导师",
+    "rel": "马斯克贴身助理",
+    "era": "2015–",
+    "desc": "马斯克身边最重要的日常协调者。泰国洞穴事件中，他给马斯克起草道歉声明被拒绝，后联合众人终于说服。还给马斯克47岁生日买了冰激凌蛋糕，没刀叉就用手抓着吃。",
+    "kw": [
+      "贴身助理",
+      "危机协调",
+      "生日冰激凌"
+    ]
+  },
+  {
+    "cn": "艾梅柏·希尔德",
+    "en": "Amber Heard",
+    "cat": "感情",
+    "rel": "前女友",
+    "era": "2016–2018",
+    "desc": "好莱坞女演员，两人关系动荡黑暗。金博尔认为2018年的各种失控事件都与这段感情有关，称它是埃隆职业生涯中最黑暗的情感旋涡。",
+    "kw": [
+      "好莱坞女演员",
+      "最黑暗关系",
+      "2018失控根源"
+    ]
+  },
+  {
+    "cn": "格莱姆斯",
+    "en": "Grimes（真名克莱尔·鲍彻）",
+    "cat": "感情",
+    "rel": "伴侣（三个孩子的母亲）",
+    "era": "2018–",
+    "desc": "温哥华先锋音乐人。因在推特上用同一个罗科蛇怪梗与马斯克相遇。后飞来参观特斯拉工厂，两人整晚在厂房里走来走去。送给他一盒动物骨头作礼物，一起睡前听战争史播客。",
+    "kw": [
+      "罗科蛇怪",
+      "动物骨头礼物",
+      "战争史播客",
+      "先锋音乐人"
+    ]
+  },
+  {
+    "cn": "娜塔莎·巴塞特",
+    "en": "Natasha Bassett",
+    "cat": "感情",
+    "rel": "短暂伴侣",
+    "era": "2022",
+    "desc": "澳大利亚女演员。2022年春陪马斯克去拉里·埃里森在夏威夷的别墅度假——正是在那个周末，马斯克决定全面收购推特，而非只要董事会席位。",
+    "kw": [
+      "澳大利亚演员",
+      "夏威夷假期",
+      "推特收购决定时刻"
+    ]
+  },
+  {
+    "cn": "拉里·埃里森",
+    "en": "Larry Ellison",
+    "cat": "投资导师",
+    "rel": "甲骨文创始人、马斯克人生导师",
+    "era": "2000s–至今",
+    "desc": "甲骨文帝国缔造者，马斯克口中的人生导师，在夏威夷拥有大宅。积极参与Twitter收购，是马斯克最重要的财务支持者之一。",
+    "kw": [
+      "甲骨文创始人",
+      "夏威夷别墅",
+      "Twitter金主"
+    ]
+  },
+  {
+    "cn": "杰克·多西",
+    "en": "Jack Dorsey",
+    "cat": "Twitter",
+    "rel": "Twitter联合创始人",
+    "era": "2022",
+    "desc": "Twitter联合创始人，对马斯克收购持复杂态度——既是朋友又有分歧。曾一度是马斯克收购推特的非正式支持者。",
+    "kw": [
+      "Twitter创始人",
+      "复杂关系"
+    ]
+  },
+  {
+    "cn": "帕拉格·阿格拉瓦尔",
+    "en": "Parag Agrawal",
+    "cat": "Twitter",
+    "rel": "Twitter原CEO",
+    "era": "2022",
+    "desc": "马斯克收购前的Twitter CEO。马斯克曾短暂接受董事会席位后反悔。在机器人账户数据公开争论后，马斯克决定全面收购——完成交割当天将其解雇。",
+    "kw": [
+      "Twitter原CEO",
+      "机器人账户争论",
+      "收购当天被解雇"
+    ]
+  },
+  {
+    "cn": "亚西尔·鲁马扬",
+    "en": "Yasir Al-Rumayyan",
+    "cat": "Twitter",
+    "rel": "沙特主权财富基金负责人",
+    "era": "2018",
+    "desc": "悄悄买入特斯拉近5%股权，与马斯克讨论私有化可能性。后在私有化风波中公开声明被马斯克认为软弱无力、背信弃义，马斯克发出此生永不再对话的威胁。",
+    "kw": [
+      "沙特基金",
+      "特斯拉私有化",
+      "公开声明纠纷"
+    ]
+  }
+]
+</script>
+
+<script>
+var activeFilter = "全部";
+var DATA = [];
+
+function readData() {
+  var node = document.getElementById("people-data");
+  if (!node) return [];
+  try {
+    var parsed = JSON.parse(node.textContent || "[]");
+    return Array.isArray(parsed) ? parsed : [];
+  } catch (err) {
+    console.error("人物数据 JSON 解析失败：", err);
+    return [];
+  }
+}
+
+function text(value) {
+  return value == null ? "" : String(value);
+}
+
+function makeEl(tag, className, content) {
+  var node = document.createElement(tag);
+  if (className) node.className = className;
+  if (content !== undefined) node.textContent = text(content);
+  return node;
+}
+
+function getName(p) {
+  return text(p.cn || p.name || p.zh || p.chineseName || p.title);
+}
+
+function getEnName(p) {
+  return text(p.en || p.englishName || p.originalName);
+}
+
+function render() {
+  var searchInput = document.getElementById("search");
+  var q = (searchInput ? searchInput.value : "").trim().toLowerCase();
+  var grid = document.getElementById("grid");
+  var countNode = document.getElementById("count");
+  if (!grid || !countNode) return;
+
+  grid.textContent = "";
+  var count = 0;
+
+  for (var i = 0; i < DATA.length; i++) {
+    var p = DATA[i] || {};
+    var cat = text(p.cat || "其他");
+    var cn = getName(p);
+    var en = getEnName(p);
+    var rel = text(p.rel);
+    var era = text(p.era);
+    var desc = text(p.desc);
+    var kws = Array.isArray(p.kw) ? p.kw : [];
+
+    if (activeFilter !== "全部" && cat !== activeFilter) continue;
+
+    var searchable = [cn, en, rel, era, desc].concat(kws.map(text)).join(" ").toLowerCase();
+    if (q && searchable.indexOf(q) === -1) continue;
+
+    count++;
+
+    var card = makeEl("div", "card");
+    var top = makeEl("div", "card-top");
+    var nameBox = makeEl("div");
+    nameBox.appendChild(makeEl("div", "cn-name", cn || "未命名人物"));
+    nameBox.appendChild(makeEl("div", "en-name", en));
+
+    var badge = makeEl("span", "era-badge cat-" + cat, cat);
+    top.appendChild(nameBox);
+    top.appendChild(badge);
+
+    var relation = makeEl("div", "relation");
+    relation.appendChild(document.createTextNode(rel));
+    if (era) {
+      relation.appendChild(makeEl("span", "era-line", " · " + era));
+    }
+
+    var descBox = makeEl("div", "desc");
+    descBox.appendChild(document.createTextNode(desc));
+    if (kws.length) descBox.appendChild(document.createElement("br"));
+    for (var k = 0; k < kws.length; k++) {
+      descBox.appendChild(makeEl("span", "keyword", kws[k]));
+    }
+
+    card.appendChild(top);
+    card.appendChild(relation);
+    card.appendChild(descBox);
+    grid.appendChild(card);
+  }
+
+  countNode.textContent = count;
+}
+
+function setFilter(cat, btn) {
+  activeFilter = cat;
+  var btns = document.querySelectorAll(".filter-btn");
+  for (var i = 0; i < btns.length; i++) btns[i].classList.remove("active");
+  if (btn) btn.classList.add("active");
+  render();
+}
+
+DATA = readData();
+var search = document.getElementById("search");
+if (search) search.addEventListener("input", render);
+render();
+</script>
+</body>
+</html>
